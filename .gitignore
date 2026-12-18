@@ -23,8 +23,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Runtime uploads
-Backend/uploads/*
-!Backend/uploads/.gitkeep
+mahato-motors-backend/uploads/*
+!mahato-motors-backend/uploads/.gitkeep
 
 # OS & Editor files
 .DS_Store
