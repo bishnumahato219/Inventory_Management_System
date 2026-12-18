@@ -53,7 +53,9 @@ exports.addCar = async (req, res) => {
       status: stock > 0 ? "available" : "out_of_stock",
       sku,
       barcode,
-      image: req.file ? "uploads/" + req.file.filename : null
+      image: req.file
+        ? `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`
+        : null
     });
 
     res.status(201).json(car);
@@ -91,15 +93,15 @@ exports.updateCar = async (req, res) => {
 
     Object.assign(car, updateData);
 
-    // Image update (safe delete old image)
+    // Image update (safe delete old local image if present)
     if (req.file) {
-      if (car.image) {
+      if (car.image && car.image.startsWith("uploads/")) {
         const oldPath = path.join(__dirname, "..", car.image);
         if (fs.existsSync(oldPath)) {
           fs.unlinkSync(oldPath);
         }
       }
-      car.image = "uploads/" + req.file.filename;
+      car.image = `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`;
     }
 
     await car.save();
@@ -118,7 +120,7 @@ exports.deleteCar = async (req, res) => {
     const car = await Car.findById(req.params.id);
     if (!car) return res.status(404).json({ message: "Car not found" });
 
-    if (car.image) {
+    if (car.image && car.image.startsWith("uploads/")) {
       const imgPath = path.join(__dirname, "..", car.image);
       if (fs.existsSync(imgPath)) {
         fs.unlinkSync(imgPath);

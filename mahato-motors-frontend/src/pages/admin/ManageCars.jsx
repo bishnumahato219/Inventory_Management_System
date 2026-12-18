@@ -124,7 +124,13 @@ const ManageCars = () => {
             {/* Image Container with Responsive Aspect Ratio */}
             <div className="h-48 md:h-56 bg-slate-50 relative overflow-hidden">
               <img
-                src={car.image ? (car.image.startsWith('http') ? car.image : `${RENDER_URL}/${car.image}`.replace(/([^:]\/)\/+/g, "$1")) : "https://via.placeholder.com/400x250?text=No+Image"}
+                src={
+                  car.image
+                    ? car.image.startsWith("http") || car.image.startsWith("data:")
+                      ? car.image
+                      : `${RENDER_URL}/${car.image}`.replace(/([^:]\/)\/+/g, "$1")
+                    : "https://via.placeholder.com/400x250?text=No+Image"
+                }
                 alt={car.modelName}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 onError={(e) => { e.target.src = "https://via.placeholder.com/400x250?text=Asset+NotFound"; }}

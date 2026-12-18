@@ -163,9 +163,13 @@ export default function Home() {
                 <div key={car._id} className="group bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500">
                   <div className="h-56 md:h-64 overflow-hidden relative">
                     <img
-                      src={car.image?.startsWith('http') 
-                        ? car.image 
-                        : `${RENDER_BACKEND_URL}/${car.image}`.replace(/([^:]\/)\/+/g, "$1")}
+                      src={
+                        car.image
+                          ? car.image.startsWith("http") || car.image.startsWith("data:")
+                            ? car.image
+                            : `${RENDER_BACKEND_URL}/${car.image}`.replace(/([^:]\/)\/+/g, "$1")
+                          : "https://via.placeholder.com/400x300?text=Preview+Unavailable"
+                      }
                       alt={car.modelName}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       onError={(e) => { e.target.src = "https://via.placeholder.com/400x300?text=Preview+Unavailable"; }}
